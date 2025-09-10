@@ -1,0 +1,29 @@
+[Unit]
+Description=Audio Transcription Service
+After=network.target
+Wants=network.target
+
+[Service]
+Type=simple
+User=ross
+Group=ross
+WorkingDirectory=/home/ross/transcribe
+ExecStart=/usr/bin/python3 /home/ross/transcribe/transcribe_service.py
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+
+# Environment variables
+Environment=PYTHONPATH=/home/ross/transcribe
+Environment=HOME=/home/ross
+
+# Security settings
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/home/ross/transcribe/audio /home/ross/transcribe/transcription /var/log
+
+[Install]
+WantedBy=multi-user.target
